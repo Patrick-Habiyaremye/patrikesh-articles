@@ -13,7 +13,14 @@ export type Post = {
   content: string
 }
 
-export const useBlog = create((set) => ({
+type BlogState = {
+  blog: Blog | null
+  posts: Post[]
+  createBlog: (blog: Blog) => void
+  addPost: (post: Omit<Post, 'id'>) => void
+}
+
+export const useBlog = create<BlogState>((set) => ({
   blog: null,
   posts: [],
 
